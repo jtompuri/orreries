@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Real Mechanical Orrery</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <canvas id="orrery-canvas"></canvas>
+  <div id="vignette"></div>
+
+  <div id="orrery-panel">
+    <div class="row buttons">
+      <button id="orrery-play" title="Play or pause the drive">Pause</button>
+      <button id="orrery-reverse" title="Reverse the drive">&#8646; Reverse</button>
+      <button id="orrery-minimize" class="min" title="Minimise the panel" aria-label="Minimise the panel">&#9662;</button>
+    </div>
+    <div class="row">
+      <label for="orrery-speed">Speed</label>
+      <input id="orrery-speed" type="range" min="0" max="1" step="0.001" />
+      <span id="orrery-speed-val" class="val"></span>
+    </div>
+    <div class="row">
+      <label for="orrery-section">Section</label>
+      <input id="orrery-section" type="range" min="0" max="1" step="0.001" value="0" />
+    </div>
+    <div id="orrery-readout"></div>
+  </div>
+
+  <button id="orrery-panel-tab" title="Show the controls" style="display:none">&#9652; Controls</button>
+
+  <div id="orrery-label"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

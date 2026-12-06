@@ -1,0 +1,16 @@
+{
+  "name": "orrery",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A real mechanical brass orrery in the browser",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "vendor": "node tools/vendor.mjs"
+  },
+  "devDependencies": {
+    "three": "0.181.0"
+  }
+}

@@ -1,0 +1,147 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0a0908;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+#orrery-canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  cursor: grab;
+}
+#orrery-canvas:active { cursor: grabbing; }
+
+/* soft lens vignette over the dark seamless background */
+#vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 42%,
+      rgba(0,0,0,0) 55%, rgba(0,0,0,0.42) 100%);
+}
+
+#orrery-panel {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  padding: 12px 16px 10px;
+  color: #d8c08a;
+  background: rgba(16, 13, 9, 0.72);
+  border: 1px solid rgba(201, 151, 63, 0.35);
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.5);
+  user-select: none;
+  /* fixed size: the panel must not resize when the readout digits change.
+     max-width only adapts to narrow screens, never to the content. */
+  width: 320px; /* hand edit: was 420px; the readout now uses two rows */
+  max-width: calc(100vw - 36px);
+  box-sizing: border-box;
+}
+
+#orrery-panel .row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0;
+}
+#orrery-panel .row.buttons { margin-bottom: 8px; }
+
+#orrery-panel label {
+  width: 52px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: #bfa46a;
+}
+#orrery-panel .val {
+  width: 44px;
+  font-size: 13px;
+  text-align: right;
+  color: #e8d5a0;
+}
+
+#orrery-panel button {
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  color: #e8d5a0;
+  background: linear-gradient(180deg, rgba(201,151,63,0.22), rgba(201,151,63,0.10));
+  border: 1px solid rgba(201,151,63,0.45);
+  border-radius: 6px;
+  padding: 5px 14px;
+  cursor: pointer;
+}
+#orrery-panel button:hover { background: rgba(201,151,63,0.30); }
+#orrery-panel button.active {
+  background: rgba(201,151,63,0.42);
+  color: #fff2cf;
+}
+#orrery-panel button.min {
+  margin-left: auto;
+  padding: 5px 10px;
+}
+
+#orrery-panel input[type="range"] {
+  flex: 1;
+  accent-color: #c9973f;
+  height: 18px;
+}
+
+#orrery-readout {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(201,151,63,0.25);
+  font-size: 11px;
+  color: #c9b57e;
+  /* fixed layout: never wrap or change the panel size with the digits */
+  white-space: nowrap;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+
+#orrery-panel-tab {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  color: #e8d5a0;
+  background: rgba(16, 13, 9, 0.72);
+  border: 1px solid rgba(201, 151, 63, 0.45);
+  border-radius: 8px;
+  padding: 7px 14px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.5);
+  user-select: none;
+}
+#orrery-panel-tab:hover { background: rgba(201,151,63,0.30); }
+#orrery-readout strong { color: #f0dfae; font-weight: 600; }
+/* Hand edit: two-row readout grid (label, value, unit). */
+#orrery-readout { display: grid; grid-template-columns: auto 1fr auto; column-gap: 8px; row-gap: 2px; }
+#orrery-readout strong { text-align: right; }
+
+#orrery-label {
+  position: fixed;
+  display: none;
+  padding: 8px 12px;
+  color: #e8d5a0;
+  background: rgba(16, 13, 9, 0.82);
+  border: 1px solid rgba(201,151,63,0.45);
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+  pointer-events: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+}
+#orrery-label strong {
+  font-size: 15px;
+  color: #f5e6b8;
+  letter-spacing: 0.04em;
+}

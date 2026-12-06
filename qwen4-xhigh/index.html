@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brass Orrery</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<canvas id="orrery-canvas" aria-label="Brass orrery under a glass dome"></canvas>
+
+<div id="orrery-ui">
+  <button id="orrery-panel-toggle" type="button" aria-expanded="true" title="Hide controls">&ndash;</button>
+  <div id="orrery-title">
+    <h1>Brass Orrery</h1>
+    <p>Six gear pairs, one drive shaft, six nested tubes.</p>
+  </div>
+
+  <div id="orrery-controls">
+    <div class="row buttons">
+      <button id="orrery-play" type="button" aria-pressed="true">Pause</button>
+      <button id="orrery-reverse" type="button">Reverse</button>
+      <button id="orrery-glass" type="button" aria-pressed="true">Glass</button>
+    </div>
+    <label class="row slider">
+      <span class="lab">Speed</span>
+      <input id="orrery-speed" type="range" min="0" max="1" step="0.001" value="0.5">
+      <output id="orrery-speed-out">2.0&times;</output>
+    </label>
+    <label class="row slider">
+      <span class="lab">Section</span>
+      <input id="orrery-section" type="range" min="0" max="1" step="0.001" value="0">
+      <output id="orrery-section-out">off</output>
+    </label>
+  </div>
+
+  <div id="orrery-readout" role="status" aria-live="off">
+    <div class="rd"><span class="k">Drive turns</span><span class="v" id="orrery-turns">0.000</span></div>
+    <div class="rd"><span class="k">Earth years</span><span class="v" id="orrery-years">0.000</span></div>
+  </div>
+
+  <p id="orrery-hint">Drag to orbit &middot; wheel or pinch to zoom &middot; drag the crank knob &middot; click a planet</p>
+</div>
+
+<div id="orrery-label" hidden></div>
+
+<div id="orrery-boot">
+  <div class="box"><span id="orrery-boot-text">Assembling the train&hellip;</span></div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

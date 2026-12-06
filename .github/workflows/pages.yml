@@ -1,0 +1,62 @@
+# Test both orreries, build the Vite one, and deploy the whole site to GitHub Pages.
+# One-time setup on GitHub: Settings -> Pages -> Source: "GitHub Actions".
+name: Test and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Test qwen4-xhigh (runs as-is, no build step)
+        working-directory: qwen4-xhigh
+        run: npm ci && npm test
+
+      - name: Test and build qwen4-high (Vite)
+        working-directory: qwen4-high
+        run: npm ci && npm test && npm run build
+
+      - name: Assemble the site
+        run: |
+          mkdir -p _site/qwen4-xhigh
+          cp index.html SPEC.md _site/
+          cp -r screenshots _site/
+          cp -r qwen4-xhigh/index.html qwen4-xhigh/src qwen4-xhigh/vendor _site/qwen4-xhigh/
+          cp -r qwen4-high/dist _site/qwen4-high
+          touch _site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+        if: github.event_name != 'pull_request'
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
